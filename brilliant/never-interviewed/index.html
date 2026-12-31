@@ -394,22 +394,22 @@ print({k:sum(len(e.get('hooks',[])) for e in v) for k,v in h.items()})&quot;
 # which of the six can actually refuse. NOTE two different mechanisms:
 # an exit code, and a returned permission decision. Counting only the first
 # undercounts, which is exactly what an earlier version of this page did.
-for f in ~/.sgnk/bin/sgnk-*-gate.sh ~/.sgnk/bin/sgnk-bash-guard.sh; do
+for f in gates/*.sh command-guard.sh; do
   printf '%s  exit2=%s deny=%s
 ' &quot;$(basename $f)&quot; \
     &quot;$(grep -cE '\bexit 2\b' $f)&quot; &quot;$(grep -cE '\&quot;deny\&quot;' $f)&quot;
 done
 
 # the two pattern lists, and the shadow-mode hit count
-grep -cE '\|' ~/.sgnk/bin/sgnk-bash-guard.sh
-wc -l &lt; ~/.sgnk/state/bash-guard-warn.log
+grep -cE '\|' command-guard.sh
+wc -l &lt; command-guard.log
 
 # the standing rules, and the append-only block they live in
 grep -c '^[0-9]\+\. \*\*' ~/.claude/CLAUDE.md
 date -j -f &quot;%Y-%m-%d&quot; &quot;2026-06-11&quot; &quot;+%A&quot;
 
 # the grader agreement scores, against my own labelled sets
-cat ~/.sgnk/calibration.json | jq -c '.[] | {skill, kappa, n, verdict}'</pre></article>
+cat grader-scores.json | jq -c '.[] | {skill, kappa, n, verdict}'</pre></article>
   <a class=back href="/brilliant">All episodes</a>
   <div class=deckview id=deckview hidden aria-hidden=true role=dialog aria-modal=true
        data-total="12" data-base="/brilliant/never-interviewed/slides"

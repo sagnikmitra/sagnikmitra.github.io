@@ -393,28 +393,28 @@ CUT=2026-08-04T22:48:00Z
 
 # What the triage step RECOMMENDED (3,717 decisions):
 jq -r --arg c $CUT 'select(.ts&lt;=$c).tier' \
-  ~/.sgnk/state/complexity-gate-log.jsonl | sort | uniq -c
+  gate-log.jsonl | sort | uniq -c
 #   3311 floor
 #    406 strong
 
 jq -r --arg c $CUT 'select(.ts&lt;=$c).orchestrate' \
-  ~/.sgnk/state/complexity-gate-log.jsonl | sort | uniq -c
+  gate-log.jsonl | sort | uniq -c
 #   3547 single
 #    170 workflow
 
 # Guarded fraction, both denominators. These are DIFFERENT numbers.
 # The original window is the first 2,064 rows, ending 2026-07-28T19:53:54Z.
 # Guarded at ANY tier:
-head -2064 ~/.sgnk/state/complexity-gate-log.jsonl \
+head -2064 gate-log.jsonl \
   | jq -c 'select(.rule2_gated or .needs_verify)' | wc -l    # 602
 
 # Guarded AND cheap-tier, which is what the sentence claimed:
-head -2064 ~/.sgnk/state/complexity-gate-log.jsonl \
+head -2064 gate-log.jsonl \
   | jq -c 'select((.rule2_gated or .needs_verify) and .tier==&quot;floor&quot;)' | wc -l   # 481
 
 # THE JOIN: what the router advised against what actually ran.
 jq -r 'select(.gate_tier==&quot;floor&quot;) | .model' \
-  ~/.sgnk/traces/*.jsonl | sort | uniq -c | sort -rn
+  task-log/*.jsonl | sort | uniq -c | sort -rn
 #   796 opus
 #    10 (null)
 #     2 sonnet</pre></article>

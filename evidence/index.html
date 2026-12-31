@@ -654,11 +654,11 @@
 <!-- SECTION 2 -->
 <h2 id="s2"><span class="num">§ 02</span>What the system is, in one paragraph.</h2>
 <p>
-  A shell hook writes one line into <code>~/.sgnk/traces/YYYY-MM-DD.jsonl</code> every time I
+  A shell hook writes one line into <code>task-log/YYYY-MM-DD.jsonl</code> every time I
   run a task through Claude Code. The line carries a timestamp, a session id, a correlation
   id, the skill that ran, the model, the tier, the reasoning effort, input and output tokens,
   the latency, and a handful of outcome fields. A second file,
-  <code>~/.sgnk/state/routing-journal.jsonl</code>, records what the routing layer decided
+  <code>routing-log.jsonl</code>, records what the routing layer decided
   before the task ran: which model it would pick, at what confidence, and in which mode. That
   is the whole apparatus. I am describing it plainly because the finding in this post is not
   about anything clever. It is the kind of mistake you make in the first hour of designing a
@@ -941,10 +941,10 @@ date -u +%Y-%m-%dT%H:%M:%SZ</code></pre>
 <h3>38 days, 38 files, no gaps</h3>
 <figure class="code">
 <pre><code># expect 38
-ls -1 ~/.sgnk/traces/*.jsonl | wc -l
+ls -1 task-log/*.jsonl | wc -l
 
 # expect 2026-06-27.jsonl
-ls -1 ~/.sgnk/traces/*.jsonl | head -1
+ls -1 task-log/*.jsonl | head -1
 
 # expect 38: calendar days from 27 June to 3 August inclusive
 python3 -c "import datetime;print((datetime.date(2026,8,3)-datetime.date(2026,6,27)).days+1)"</code></pre>
@@ -954,10 +954,10 @@ python3 -c "import datetime;print((datetime.date(2026,8,3)-datetime.date(2026,6,
 <h3>3,193 rows, 140 verdicts, 4.4 percent</h3>
 <figure class="code">
 <pre><code># 3,193 rows carrying a correlation_id
-cat ~/.sgnk/traces/*.jsonl | jq -r 'select(.correlation_id!=null)|1' | wc -l
+cat task-log/*.jsonl | jq -r 'select(.correlation_id!=null)|1' | wc -l
 
 # 140 rows carry a non-null accepted: 118 true, 22 false
-cat ~/.sgnk/traces/*.jsonl | jq -r 'select(.accepted!=null)|.accepted' | sort | uniq -c
+cat task-log/*.jsonl | jq -r 'select(.accepted!=null)|.accepted' | sort | uniq -c
 
 # 4.4 percent. Recompute if the row count moved.
 python3 -c "print(round(140/3193*100,1))"</code></pre>
@@ -969,10 +969,10 @@ python3 -c "print(round(140/3193*100,1))"</code></pre>
 <pre><code># every key that appears anywhere in the ledger.
 # read this list by eye. This is the load-bearing claim of the post,
 # and a grep for the field you hope exists is a good way to find it.
-cat ~/.sgnk/traces/*.jsonl | jq -r 'keys[]' | sort -u
+cat task-log/*.jsonl | jq -r 'keys[]' | sort -u
 
 # 201 rows carry assertion_source, and every one of them reads machine-gate
-cat ~/.sgnk/traces/*.jsonl | jq -r 'select(.assertion_source!=null)|.assertion_source' \
+cat task-log/*.jsonl | jq -r 'select(.assertion_source!=null)|.assertion_source' \
   | sort | uniq -c</code></pre>
 <div class="caption"><b>Listing 4.</b> The absence in Figure 2 is established by reading the full key list, not by a targeted search.</div>
 </figure>
@@ -980,28 +980,28 @@ cat ~/.sgnk/traces/*.jsonl | jq -r 'select(.assertion_source!=null)|.assertion_s
 <h3>The routing journal</h3>
 <figure class="code">
 <pre><code># 3,494 rows
-wc -l &lt; ~/.sgnk/state/routing-journal.jsonl
+wc -l &lt; routing-log.jsonl
 
 # 32 rows carry a real outcome: 25 success, 7 failure
-jq -r '.outcome // "absent"' ~/.sgnk/state/routing-journal.jsonl | sort | uniq -c
+jq -r '.outcome // "absent"' routing-log.jsonl | sort | uniq -c
 
 # of those 32: 28 unknown, 3 null, 1 named
 jq -r 'select(.outcome=="success" or .outcome=="failure")|.skill' \
-  ~/.sgnk/state/routing-journal.jsonl | sort | uniq -c
+  routing-log.jsonl | sort | uniq -c
 
 # the one row itself, in full
-jq -c 'select(.skill=="sgnk-supabase-migration")' ~/.sgnk/state/routing-journal.jsonl
+jq -c 'select(.skill=="sgnk-supabase-migration")' routing-log.jsonl
 
 # 981 rows carry decision_mode: advisory
 jq -r 'select(.decision_mode!=null)|.decision_mode' \
-  ~/.sgnk/state/routing-journal.jsonl | sort | uniq -c</code></pre>
+  routing-log.jsonl | sort | uniq -c</code></pre>
 <div class="caption"><b>Listing 5.</b> The counts behind Table 1 and Figure 3.</div>
 </figure>
 
 <h3>Before and after the one row</h3>
 <figure class="code">
 <pre><code>T=2026-07-17T08:19:11Z
-J=~/.sgnk/state/routing-journal.jsonl
+J=routing-log.jsonl
 
 # 1,027 rows up to and including the one row
 jq -r --arg t "$T" 'select(.ts&lt;=$t)|1' $J | wc -l
@@ -1034,8 +1034,8 @@ python3 -c "print(1027+2467, round(3494/1027,2))"</code></pre>
   <p><strong>Sources.</strong> Everything on this page comes from two files on my own machine,
   read on 3 August 2026 and not modified:</p>
   <ul>
-    <li><code>~/.sgnk/traces/*.jsonl</code>, 38 daily files, 2026-06-27 to 2026-08-03.</li>
-    <li><code>~/.sgnk/state/routing-journal.jsonl</code>, a single append-only file.</li>
+    <li><code>task-log/*.jsonl</code>, 38 daily files, 2026-06-27 to 2026-08-03.</li>
+    <li><code>routing-log.jsonl</code>, a single append-only file.</li>
   </ul>
 </div>
 
