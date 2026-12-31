@@ -694,8 +694,8 @@ function seedReferLogs(){
     {date:'03-22-2026',time:'10:15',phone:'XXXXXX5567',earn:''},
   ];
 }
-const REFER_URL='perccent.app/r/SGNK249811';
-function referWaText(){ return "🎉 Start saving smart with Perccent!\n\nDownload the app using my referral link and open your investment account in minutes — I'll help you every step of the way.\n\n👉 https://"+REFER_URL+"\n\n— Sagnik Mitra · Perccent Distributor (ARN-249811)"; }
+const REFER_URL='perccent.app/r/DEMO000000';
+function referWaText(){ return "🎉 Start saving smart with Perccent!\n\nDownload the app using my referral link and open your investment account in minutes — I'll help you every step of the way.\n\n👉 https://"+REFER_URL+"\n\n— Sagnik Mitra · Perccent Distributor (ARN-000000)"; }
 
 /* ============================================================ TOAST */
 let toastTimer;
@@ -742,7 +742,7 @@ function renderSidebar(){
     '<div class="logo"><img src="'+LOGO_SRC+'" alt="Perccent"/></div>'+
     items.map(([icn,lbl,route])=>'<div class="nav-item'+(isOn(route)?' on':'')+'" onclick="navClick(\''+route+'\')">'+ic(icn)+lbl+'</div>').join('')+
     '<div class="nav-spacer"></div>'+
-    '<div class="distributor"><div class="av">SM</div><div class="meta"><div class="n">Sagnik Mitra</div><div class="r">ARN-249811 · Distributor</div></div>'+
+    '<div class="distributor"><div class="av">SM</div><div class="meta"><div class="n">Sagnik Mitra</div><div class="r">ARN-000000 · Distributor</div></div>'+
       '<button class="lg" onclick="toast(\'Logout — outside this demo\\u2019s scope.\')">'+ic('logout')+'</button></div>'+
   '</div>';
 }
@@ -1940,7 +1940,7 @@ function phReferWhatsapp(){
     '<div class="wa-chat">'+
       '<div class="wa-msg">'+
         '<div class="wa-qr">'+qrSvg(150)+'<div class="wa-qr-brand"><img src="'+LOGO_SRC+'"/></div></div>'+
-        '<div class="wa-txt">🎉 Start saving smart with <b>Perccent</b>!<br/><br/>Download the app using my referral link and open your investment account in minutes — I\'ll help you every step of the way.<br/><br/>👉 <span class="wa-link" onclick="referSimInstall()">https://'+REFER_URL+'</span><br/><br/>— Sagnik Mitra · Perccent Distributor (ARN-249811)</div>'+
+        '<div class="wa-txt">🎉 Start saving smart with <b>Perccent</b>!<br/><br/>Download the app using my referral link and open your investment account in minutes — I\'ll help you every step of the way.<br/><br/>👉 <span class="wa-link" onclick="referSimInstall()">https://'+REFER_URL+'</span><br/><br/>— Sagnik Mitra · Perccent Distributor (ARN-000000)</div>'+
         '<div class="wa-time">9:41 AM ✓✓</div>'+
       '</div>'+
       '<div class="tap-hint" onclick="referSimInstall()">'+mi('touch_app',{size:15})+' Tap the link to install</div>'+
